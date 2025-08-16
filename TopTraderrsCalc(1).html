@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>ماشین‌حساب TopTraderrs</title>
+  <style>
+    @import url('https://cdn.fontcdn.ir/Font/Persian/Vazir/Vazir.css');
+
+    body {
+      font-family: 'Vazir', sans-serif;
+      background: url('https://4kwallpapers.com/images/wallpapers/candlestick-pattern-13795.jpg') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 20px;
+      direction: rtl;
+      color: #fff;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255,255,255,0.05);
+      z-index: -1;
+    }
+
+    .link {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 18px;
+    }
+
+    .link a {
+      color: #00ffff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .container {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .calculator {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 20px;
+      width: 350px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.2);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 22px;
+      color: #00ffff;
+      text-align: center;
+    }
+
+    label {
+      margin-top: 10px;
+      font-weight: bold;
+      display: block;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    input::placeholder {
+      color: #ccc;
+    }
+
+    button {
+      background-color: #00ffff;
+      color: #000;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #fff;
+      text-align: center;
+    }
+
+    .gauge-container {
+      width: 100%;
+      max-width: 500px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 20px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.2);
+      text-align: center;
+    }
+
+    .gauge-container img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="link">
+    برای عضویت در کانال <strong>TopTraderrs</strong> کلیک کنید 👉
+    <a href="https://t.me/TopTraderrs" target="_blank">T.me/TopTraderrs</a>
+  </div>
+
+  <div class="container">
+    <!-- Crypto Calculator -->
+    <div class="calculator" id="crypto">
+      <h2>کریپتوکارنسی</h2>
+      <label>نوع معامله:</label>
+      <select id="cryptoType" onchange="toggleCryptoFields()">
+        <option value="spot">اسپات</option>
+        <option value="futures">فیوجرز</option>
+      </select>
+
+      <label>جفت ارز:</label>
+      <input type="text" id="cryptoPair" placeholder="مثلاً BTC/USDT">
+
+      <label>قیمت ورود:</label>
+      <input type="number" id="cryptoEntry">
+
+      <label>قیمت خروج:</label>
+      <input type="number" id="cryptoExit">
+
+      <label>مقدار سرمایه ($):</label>
+      <input type="number" id="cryptoCapital">
+
+      <div id="leverageField" style="display:none;">
+        <label>لوریج:</label>
+        <input type="number" id="cryptoLeverage">
+      </div>
+
+      <label>قیمت دلار به تومان:</label>
+      <input type="number" id="cryptoRate">
+
+      <button onclick="calculateCrypto()">محاسبه</button>
+      <div class="result" id="cryptoResult"></div>
+    </div>
+
+    <!-- Forex Calculator -->
+    <div class="calculator" id="forex">
+      <h2>فارکس</h2>
+      <label>جفت ارز:</label>
+      <input type="text" id="forexPair" placeholder="مثلاً EUR/USD">
+
+      <label>قیمت ورود:</label>
+      <input type="number" id="forexEntry">
+
+      <label>قیمت خروج:</label>
+      <input type="number" id="forexExit">
+
+      <label>حجم معامله (لات):</label>
+      <input type="number" id="forexLot">
+
+      <label>قیمت دلار به تومان:</label>
+      <input type="number" id="forexRate">
+
+      <button onclick="calculateForex()">محاسبه</button>
+      <div class="result" id="forexResult"></div>
+    </div>
+  </div>
+
+  <!-- Fear & Greed Index -->
+  <div class="gauge-container">
+    <h2>شاخص ترس و طمع بازار کریپتو</h2>
+    <img src="https://alternative.me/crypto/fear-and-greed-index.png" alt="Crypto Fear & Greed Index">
+    <p style="margin-top: 10px; font-size: 16px;">منبع: <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" style="color:#00ffff;">alternative.me</a></p>
+  </div>
+
+  <script>
+    function toggleCryptoFields() {
+      const type = document.getElementById("cryptoType").value;
+      document.getElementById("leverageField").style.display = type === "futures" ? "block" : "none";
+    }
+
+    function calculateCrypto() {
+      const type = document.getElementById("cryptoType").value;
+      const entry = parseFloat(document.getElementById("cryptoEntry").value);
+      const exit = parseFloat(document.getElementById("cryptoExit").value);
+      const capital = parseFloat(document.getElementById("cryptoCapital").value);
+      const rate = parseFloat(document.getElementById("cryptoRate").value); // تومان
+
+      if (isNaN(entry) || isNaN(exit) || isNaN(capital) || isNaN(rate)) {
+        document.getElementById("cryptoResult").innerText = "لطفاً همه فیلدها را کامل وارد کنید.";
+        return;
+      }
+
+      let profitUSD = 0;
+
+      if (type === "spot") {
+        const amount = capital / entry;
+        profitUSD = (exit - entry) * amount;
+      } else {
+        const leverage = parseFloat(document.getElementById("cryptoLeverage").value);
+        if (isNaN(leverage)) {
+          document.getElementById("cryptoResult").innerText = "لوریج را وارد کنید.";
+          return;
+        }
+        const position = capital * leverage;
+        profitUSD = ((exit - entry) / entry) * position;
+      }
+
+      const toman = Math.round(profitUSD * rate); // بدون سه صفر اضافی
+      document.getElementById("cryptoResult").innerText =
+        `سود/ضرر: $${profitUSD.toFixed(2)} | ${toman.toLocaleString()} تومان`;
+    }
+
+    function calculateForex() {
+      const entry = parseFloat(document.getElementById("forexEntry").value);
+      const exit = parseFloat(document.getElementById("forexExit").value);
+      const lot = parseFloat(document.getElementById("forexLot").value);
+      const rate = parseFloat(document.getElementById("forexRate").value);
+
+      if (isNaN(entry) || isNaN(exit) || isNaN(lot) || isNaN(rate)) {
+        document.getElementById("forexResult").innerText = "لطفاً همه فیلدها را کامل وارد کنید.";
+        return;
+      }
+
+      const usdProfit = (exit - entry) * lot * 100000;
+      const tomanProfit = Math.round(usdProfit * rate); // بدون سه صفر اضافی
+      document.getElementById("forexResult").innerText =
+        `سود/ضرر: $${usdProfit.toFixed(2)} | ${tomanProfit.toLocaleString()} تومان`;
+    }
+  </script>
+</body>
+</html>
